@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MotoDr06</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-black text-white">
+
+<div class="p-5 text-center">
+  <h1 class="text-4xl font-bold text-red-500">MotoDr06</h1>
+  <p class="text-gray-400">Motosiklet Servis Sistemi</p>
+</div>
+
+<!-- RANDEVU -->
+<div class="max-w-md mx-auto p-5">
+
+<form id="form" class="space-y-3">
+
+<input id="ad" placeholder="Ad Soyad" class="w-full p-3 bg-zinc-900 rounded">
+
+<input id="telefon" placeholder="Telefon" class="w-full p-3 bg-zinc-900 rounded">
+
+<input id="motor" placeholder="Motor Modeli" class="w-full p-3 bg-zinc-900 rounded">
+
+<textarea id="sorun" placeholder="Sorun" class="w-full p-3 bg-zinc-900 rounded"></textarea>
+
+<button class="w-full bg-red-600 p-3 rounded font-bold">
+Randevu Gönder
+</button>
+
+</form>
+
+</div>
+
+<script>
+document.getElementById("form").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const data = {
+    ad: ad.value,
+    telefon: telefon.value,
+    motor: motor.value,
+    sorun: sorun.value,
+    durum: "Bekliyor",
+    tarih: new Date().toLocaleString()
+  };
+
+  let list = JSON.parse(localStorage.getItem("randevular")) || [];
+
+  list.push(data);
+
+  localStorage.setItem("randevular", JSON.stringify(list));
+
+  alert("Randevu gönderildi!");
+
+  this.reset();
+});
+</script>
+
+</body>
+</html>
